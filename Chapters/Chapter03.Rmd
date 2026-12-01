@@ -1,0 +1,162 @@
+# Chapter 3: Descriptive Statistics in Biomedical Context
+
+## 3.1 Measures of Central Tendency
+
+Descriptive statistics help us summarize and describe the main features of a dataset. One of the most important types is the **measure of central tendency**, which describes where the center of the data lies. The most commonly used measures include:
+
+- **Mean**: The arithmetic average of all values. It is sensitive to extreme values (outliers).
+- **Median**: The middle value when the data are sorted in ascending order. It is more robust to outliers.
+- **Mode**: The value that appears most frequently in a dataset. It is useful for categorical data.
+
+### 3.1.1 Example 1: Patients' Heart Rate
+We are studying the heart rates of 10 patients. We want to understand what a "typical" heart rate is.
+
+```{r}
+heart_rate <- c(72, 80, 75, 70, 68, 90, 88, 76, 74, 70)
+mean(heart_rate)   # average heart rate
+median(heart_rate) # median heart rate
+```
+
+> Interpretation: The mean and median are close, which suggests a symmetric distribution. If there were outliers (e.g., one patient had a heart rate of 200), the median would be more reliable.
+
+### 3.1.2 Example 2: Length of Hospital Stay (days)
+```{r}
+stay_days <- c(3, 5, 4, 6, 3, 2, 8, 4, 4, 3)
+mean(stay_days)
+median(stay_days)
+```
+
+> These measures help us understand typical patient recovery times.
+
+---
+
+## 3.2 Measures of Spread
+
+While central tendency tells us where the data center is, **measures of spread** describe how dispersed or variable the data are.
+
+Key measures include:
+- **Range**: The difference between the maximum and minimum values.
+- **Variance**: The average of the squared deviations from the mean. It is in squared units.
+- **Standard Deviation (SD)**: The square root of the variance. It is in the same units as the data and is more interpretable.
+
+These help researchers assess how consistent or variable their data are.
+
+### 3.2.1 Example 1: Systolic Blood Pressure
+```{r}
+sbp <- c(120, 124, 118, 130, 110, 128, 126, 115, 132, 125)
+range_sbp <- max(sbp) - min(sbp)
+var_sbp <- var(sbp)
+sd_sbp <- sd(sbp)
+range_sbp
+var_sbp
+sd_sbp
+```
+
+> Interpretation: The SD tells us how much the blood pressures vary from the mean. In clinical trials, a lower SD often indicates more consistency.
+
+### 3.2.2 Example 2: Serum Glucose Levels (mg/dL)
+```{r}
+glucose <- c(90, 85, 88, 110, 95, 102, 87, 89, 100, 93)
+sd(glucose)
+```
+
+> This shows the variation in blood glucose among patients.
+
+---
+
+## 3.3 Interquartile Range and Boxplots
+
+The **Interquartile Range (IQR)** is the range within which the central 50% of data fall. It is calculated as:
+
+```
+IQR = Q3 - Q1
+```
+Where:
+- Q1 = 25th percentile (lower quartile)
+- Q3 = 75th percentile (upper quartile)
+
+The IQR is especially useful when dealing with skewed distributions or outliers.
+
+```{r}
+iqr_sbp <- IQR(sbp)
+iqr_sbp
+```
+
+### 3.3.1 Example 1: Visualizing with a Boxplot
+Boxplots are graphical summaries that show:
+- The median (middle line)
+- The IQR (box)
+- Possible outliers (points outside the whiskers)
+
+```{r}
+boxplot(sbp, main = "Boxplot of Systolic BP",
+        ylab = "Systolic BP (mmHg)", col = "lightgreen")
+```
+
+### 3.3.2 Example 2: Cholesterol Levels
+```{r}
+cholesterol <- c(190, 185, 210, 220, 175, 205, 198, 230, 215, 200)
+boxplot(cholesterol, main = "Boxplot of Cholesterol",
+        ylab = "mg/dL", col = "lightblue")
+```
+
+---
+
+## 3.4 Summary Statistics with `summary()`
+
+The `summary()` function gives a convenient overview of descriptive statistics in R:
+
+```{r}
+summary(sbp)
+```
+
+It includes:
+- Minimum and Maximum
+- 1st Quartile (Q1)
+- Median (Q2)
+- 3rd Quartile (Q3)
+- Mean
+
+This is helpful for quickly getting a snapshot of your data.
+
+---
+
+### 3.4.1 Biomedical Example: Serum Cholesterol
+
+Suppose we collect serum cholesterol levels (mg/dL) from a sample of patients in a cardiovascular study:
+
+```{r}
+cholesterol <- c(190, 185, 210, 220, 175, 205, 198, 230, 215, 200)
+mean(cholesterol)
+sd(cholesterol)
+boxplot(cholesterol, main = "Serum Cholesterol Levels",
+        ylab = "Cholesterol (mg/dL)", col = "lightblue")
+```
+
+> Interpretation: The mean gives the average cholesterol level, while the SD and boxplot tell us how variable it is. This helps identify whether patients are within a healthy range or at cardiovascular risk.
+
+### 3.4.2 Additional Example: Body Temperature
+```{r}
+temp <- c(98.6, 98.7, 98.2, 99.0, 97.9, 98.4, 98.8, 99.1, 98.5, 98.3)
+summary(temp)
+boxplot(temp, main = "Body Temperature",
+        ylab = "Fahrenheit", col = "pink")
+```
+
+---
+
+## 3.5 Summary
+
+In this chapter, we covered key descriptive statistics:
+
+- **Measures of central tendency**: mean, median, mode
+- **Measures of spread**: range, variance, standard deviation
+- **IQR and boxplots**: for detecting outliers and spread
+- **Summary functions**: using `summary()` for quick inspection
+
+These tools are foundational in biomedical statistics, giving researchers an initial understanding of data before moving to inference or modeling. They help answer questions such as:
+- Are the values clustered or spread out?
+- Are there any extreme cases (outliers)?
+- What is the typical value in a dataset?
+
+By mastering these, you can quickly assess data quality, variability, and patterns in biomedical research.

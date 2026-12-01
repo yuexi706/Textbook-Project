@@ -1,0 +1,125 @@
+# Introduction to R and Statistical Concepts
+
+## Getting Started with R
+
+R is a free programming language designed for statistical computing and data visualization. In biomedical research, R is widely used to explore and analyze patient data, clinical trials, and public health statistics.
+
+### Basic Calculations
+
+```{r}
+3 + 4
+log(10)
+sqrt(16)
+```
+
+These commands perform basic arithmetic operations: addition, logarithm (natural base), and square root. These are often used in formula transformations and scaling.
+
+### Creating Variables
+
+```{r}
+weight <- 60        # weight in kilograms
+height <- 1.65      # height in meters
+bmi <- weight / (height^2)
+bmi
+```
+
+In biomedical contexts, Body Mass Index (BMI) is a key indicator of patient health. Here, we define weight and height, then calculate BMI using the formula: weight divided by height squared.
+
+### Creating and Using Vectors
+
+```{r}
+ages <- c(25, 30, 35, 40, 45)
+mean(ages)
+```
+
+The `c()` function creates a numeric vector. `mean()` computes the average age, a basic measure of central tendency.
+
+---
+
+## Understanding Population and Sample
+
+In statistics, a **population** is the entire group of individuals or observations we are interested in. A **sample** is a subset of the population, used to make inferences about the whole.
+
+> **Example (Biomedical)**: A hospital wants to know the average blood pressure of all its patients (population), but only measures 100 randomly selected patients (sample).
+
+### Simulating a Population and Sample
+
+```{r}
+set.seed(1)  # ensures reproducibility
+population <- rnorm(1000, mean = 120, sd = 15)  # simulate systolic BP
+test_sample <- sample(population, 50)
+
+mean(population)
+mean(test_sample)
+```
+
+- `rnorm()` generates random values from a normal distribution.
+- `sample()` draws 50 values randomly.
+- We compare the means to understand sampling variability.
+
+---
+
+## Random Number Generation
+
+Statistical sampling relies heavily on randomization. Computers generate **pseudo-random numbers**, which appear random but are determined by a seed.
+
+### Uniform Random Numbers
+
+```{r}
+runif(10, min = 0, max = 1)
+```
+
+This generates 10 numbers uniformly distributed between 0 and 1.
+
+### Using a Seed
+
+```{r}
+set.seed(2024)
+runif(10, min = 0, max = 1)
+```
+
+By setting the seed, the same "random" numbers are regenerated each time, which is crucial for reproducibility in research studies.
+
+---
+
+## Sampling from a Group
+
+### Simple Random Sampling (SRS)
+
+Suppose you want to select members of a research ethics board at random:
+
+```{r}
+officials <- c("G", "L", "S", "A", "T")
+sample(officials, size = 2, replace = FALSE)
+```
+
+This draws 2 officials without replacement. This is the simplest form of random sampling, often used in pilot studies.
+
+---
+
+## Basic Plotting
+
+Visualizing data is essential in biomedical analysis.
+
+### Histogram of Blood Pressure
+
+```{r}
+hist(population, 
+     main = "Simulated Blood Pressure Distribution",
+     xlab = "Systolic BP (mmHg)",
+     col = "skyblue", 
+     border = "white")
+```
+
+This histogram shows how simulated systolic blood pressure values are distributed, typically centered around 120 mmHg.
+
+---
+
+## Summary
+
+In this chapter, we introduced:
+- Core R commands for computation and visualization
+- Statistical definitions: population vs. sample
+- Basic concepts of randomness and sampling
+
+These concepts form the basis for all further analysis in biomedical statistics. In the next chapter, we will examine descriptive statistics such as mean, median, variance, and standard deviation.

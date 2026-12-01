@@ -1,0 +1,381 @@
+---
+title: "Chapter14"
+output: html_document
+date: "2025-07-28"
+---
+
+# Chapter 14 Comparing Two Population Means
+
+## 14.1 Two-sample z-test assuming population variances known (two-sample z-test)
+
+If the population variances of both groups are **known**, and the samples are independent, we can use a **two-sample z-test** to compare their means.
+
+**Assumptions**
+
+-   Both populations are normally distributed or the sample sizes are large (n₁ ≥ 30 and n₂ ≥ 30)
+-   The population variances **σ₁² and σ₂² are known**
+-   Samples are independent and randomly selected
+
+### 14.1.1 Test Statistic
+
+$$
+z = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}
+$$
+
+We compare the calculated z-value to the critical value from the standard normal distribution, or we compute a **p-value**.
+
+### 14.1.2 Hypotheses Structure
+
+-   **H₀**: μ₁ = μ₂\
+-   **H₁**: μ₁ ≠ μ₂ (or \>, \< depending on context)
+
+### 14.1.3 Example: Comparing Two Types of Insulin
+
+A researcher wants to compare the effectiveness of **Insulin A** and **Insulin B** in reducing fasting blood glucose levels in diabetic patients.
+
+-   Group 1 (Insulin A):\
+    n₁ = 50, mean = 110 mg/dL, σ₁ = 15
+
+-   Group 2 (Insulin B):\
+    n₂ = 50, mean = 118 mg/dL, σ₂ = 12
+
+Using the two-sample z-test:
+
+$$
+z = \frac{110 - 118}{\sqrt{\frac{15^2}{50} + \frac{12^2}{50}}} = \frac{-8}{\sqrt{4.5 + 2.88}} = \frac{-8}{\sqrt{7.38}} \approx \frac{-8}{2.717} \approx -2.95
+$$
+
+At α = 0.05, the critical value is ±1.96.
+
+Since **-2.95 \< -1.96**, we **reject the null hypothesis**.\
+There is a statistically significant difference in fasting glucose levels between the two insulin types.
+
+------------------------------------------------------------------------
+**Summary**
+
+The z-test is rarely used in practice for biomedical data because population variances are often unknown. However, when variance is known (e.g., from large-scale historical data), it can still be useful for quick comparison studies.
+
+## 14.2 Two-sample pooled t-test assuming two population variances unknown but equal: (Two-sample pooled t-test) 
+
+When comparing the means of two independent populations, if we assume the **variances are unknown but equal**, we can use a **pooled t-test**.
+
+**Assumptions**
+
+-   Samples are random and independent
+-   Populations are normally distributed or n₁ and n₂ are both ≥ 30
+-   Population variances are **unknown but assumed to be equal**
+
+### 14.2.1 Pooled Variance Formula
+
+$$
+s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}
+$$
+
+### 14.2.2 Test Statistic
+
+$$
+t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_p^2 \left( \frac{1}{n_1} + \frac{1}{n_2} \right)}}
+$$
+
+**Degrees of Freedom**
+
+$$
+df = n_1 + n_2 - 2
+$$
+
+We compare the calculated **t-value** to the critical value from the t-distribution, or compute a **p-value**.
+
+### 14.2.3 Example: Comparing Two Cholesterol-Lowering Drugs
+
+Researchers test whether two different drugs (Drug X and Drug Y) result in different reductions in LDL cholesterol levels.
+
+-   Group 1 (Drug X):\
+    n₁ = 30, mean = 102 mg/dL, s₁ = 12
+
+-   Group 2 (Drug Y):\
+    n₂ = 30, mean = 110 mg/dL, s₂ = 14
+
+We assume equal variances and calculate the **pooled variance**:
+
+$$
+s_p^2 = \frac{(30 - 1)(12)^2 + (30 - 1)(14)^2}{30 + 30 - 2} = \frac{29(144) + 29(196)}{58} = \frac{4176 + 5684}{58} = \frac{9860}{58} \approx 170
+$$
+
+Now compute the test statistic:
+
+$$
+t = \frac{102 - 110}{\sqrt{170 \left( \frac{1}{30} + \frac{1}{30} \right)}} = \frac{-8}{\sqrt{170 \cdot \frac{2}{30}}} = \frac{-8}{\sqrt{11.33}} \approx \frac{-8}{3.36} \approx -2.38
+$$
+
+With **df = 58**, and a significance level of **α = 0.05**, the critical t-value for a two-tailed test is approximately **±2.001**.
+
+Since **-2.38 \< -2.001**, we **reject H₀**.\
+There is a statistically significant difference in LDL reduction between the two drugs.
+
+------------------------------------------------------------------------
+
+**Summary**
+
+The **pooled t-test** is used when population variances are assumed to be equal, even though they are unknown.\
+In biomedical research, this assumption must be justified — often through pre-analysis tests or prior studies.
+
+## 14.3 Two-sample unpooled t-test assuming population variances unknown and unequal: Unpooled t-Test
+
+When population variances are **unknown and not assumed equal**, we use an **unpooled (Welch's) t-test** to compare the means of two independent samples.
+
+**Assumptions:**
+
+-   Samples are random and independent
+-   Populations are approximately normal (or large sample sizes)
+-   Variances **σ₁² ≠ σ₂²** — not assumed equal
+
+### 14.3.1 Test Statistic
+
+$$
+t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
+$$
+**Degrees of Freedom (Welch-Satterthwaite Approximation)**
+
+$$
+df = \frac{\left( \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} \right)^2}{\frac{\left( \frac{s_1^2}{n_1} \right)^2}{n_1 - 1} + \frac{\left( \frac{s_2^2}{n_2} \right)^2}{n_2 - 1}}
+$$
+
+This method is more flexible than the pooled t-test and is commonly used in biomedical research where equal variances can't be assumed.
+
+### 14.3.2 Welch's t-Test
+
+When comparing two independent population means but **cannot assume equal variances**, we use the **unpooled t-test**, also called **Welch’s t-test**.
+
+Unlike the pooled t-test, this test does not pool the variances and adjusts the degrees of freedom accordingly.
+
+The test statistic is:
+
+$$
+t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{ \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} }}
+$$
+
+Degrees of freedom are calculated using the Welch–Satterthwaite equation:
+
+$$
+df = \frac{ \left( \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} \right)^2 }
+{ \frac{ \left( \frac{s_1^2}{n_1} \right)^2 }{n_1 - 1} + \frac{ \left( \frac{s_2^2}{n_2} \right)^2 }{n_2 - 1} }
+$$
+
+------------------------------------------------------------------------
+
+### 14.3.3 Example: Comparing Recovery Times After Surgery
+
+A clinical trial compares the **average recovery time (in days)** between two patient groups after different surgical procedures.
+
+-   Group 1 (Minimally Invasive):\
+    n₁ = 25, mean = 6.8 days, s₁ = 1.2
+
+-   Group 2 (Traditional Surgery):\
+    n₂ = 22, mean = 8.1 days, s₂ = 2.1
+
+Since the sample sizes are small and the standard deviations are noticeably different, we apply the **unpooled t-test**:
+
+$$
+t = \frac{6.8 - 8.1}{\sqrt{\frac{1.2^2}{25} + \frac{2.1^2}{22}}} = \frac{-1.3}{\sqrt{\frac{1.44}{25} + \frac{4.41}{22}}} = \frac{-1.3}{\sqrt{0.0576 + 0.2005}} = \frac{-1.3}{\sqrt{0.2581}} \approx \frac{-1.3}{0.508} \approx -2.56
+$$
+
+Now calculate **df** using the Welch-Satterthwaite formula:
+
+$$
+df = \frac{(0.0576 + 0.2005)^2}{\frac{(0.0576)^2}{24} + \frac{(0.2005)^2}{21}} \approx \frac{(0.2581)^2}{\frac{0.0033}{24} + \frac{0.0402}{21}} \approx \frac{0.0666}{0.000137 + 0.00191} \approx \frac{0.0666}{0.00205} \approx 32.49 \Rightarrow df \approx 32
+$$
+
+Using a **t-critical value ≈ ±2.04** (two-tailed, α = 0.05, df = 32):
+
+Since **-2.56 \< -2.04**, we **reject the null hypothesis**.\
+The average recovery time differs significantly between the two procedures.
+
+------------------------------------------------------------------------
+
+**Summary**
+
+The unpooled t-test (Welch’s t-test) is ideal when variances differ across groups. It’s more conservative but more robust, and it’s widely used in biomedical research involving small, uneven samples.
+
+### 14.3.4 Example: Heart Rate Comparison After Two Medications
+
+Researchers are comparing the mean heart rates of patients given two different hypertension medications. Equal variances cannot be assumed due to different standard deviations.
+
+-   **Medication A**:
+    -   $\bar{x}_1 = 75.2$ bpm\
+    -   $s_1 = 8.5$, $n_1 = 25$
+-   **Medication B**:
+    -   $\bar{x}_2 = 69.1$ bpm\
+    -   $s_2 = 12.4$, $n_2 = 22$
+
+Test at the 5% significance level if there's a difference in mean heart rate.
+
+```{r unpooled-t-test, echo=TRUE}
+# Data
+x1_bar <- 75.2
+s1 <- 8.5
+n1 <- 25
+
+x2_bar <- 69.1
+s2 <- 12.4
+n2 <- 22
+
+# Test statistic
+t_stat <- (x1_bar - x2_bar) / sqrt(s1^2/n1 + s2^2/n2)
+
+# Welch-Satterthwaite degrees of freedom
+df <- (s1^2/n1 + s2^2/n2)^2 / ((s1^2/n1)^2 / (n1 - 1) + (s2^2/n2)^2 / (n2 - 1))
+
+# Two-tailed p-value
+p_value <- 2 * pt(-abs(t_stat), df)
+
+t_stat
+df
+p_value
+```
+
+------------------------------------------------------------------------
+
+**Conclusion**
+
+If **p-value \< 0.05**, we reject the null hypothesis and conclude that the medications lead to **different average heart rates**.
+
+
+## 14.4 Paired t-test for comparing of paired population means 
+
+The **paired t-test** is used when observations are naturally paired — such as **before and after** measurements on the same subjects.
+
+**Examples:**
+
+-   Blood pressure before and after medication
+-   Tumor size before and after treatment
+-   Anxiety scores before and after therapy
+
+**Assumptions:**
+
+-   Data is paired and differences are independent
+-   Differences are approximately normally distributed
+-   The test is applied to the **differences (d)**, not the raw values
+
+**Hypotheses:**
+
+-   H₀: μ_d = 0 (no mean difference)
+-   H₁: μ_d ≠ 0 (there is a difference)
+
+### 14.4.1 Test Statistic
+
+$$
+t = \frac{\bar{d}}{s_d / \sqrt{n}}
+$$
+
+Where:\
+- $\bar{d}$ = mean of the differences\
+- $s_d$ = standard deviation of the differences\
+- $n$ = number of pairs
+
+------------------------------------------------------------------------
+
+We use the t-distribution with **df = n - 1** to determine significance.
+
+### 14.4.2 Example: Measuring Effect of a New Pain Medication
+
+A study measures the **pain level** (on a scale of 0–10) in 10 patients **before and after** taking a new medication.
+
+| Patient | Before | After |
+|---------|--------|-------|
+| 1       | 8      | 5     |
+| 2       | 7      | 4     |
+| 3       | 6      | 3     |
+| 4       | 9      | 6     |
+| 5       | 7      | 5     |
+| 6       | 8      | 6     |
+| 7       | 6      | 4     |
+| 8       | 7      | 5     |
+| 9       | 9      | 7     |
+| 10      | 8      | 6     |
+
+First, calculate the differences:
+
+$$
+d = \text{Before} - \text{After} = \{3, 3, 3, 3, 2, 2, 2, 2, 2, 2\}
+$$
+
+Then find:
+
+-   $\bar{d} = \frac{24}{10} = 2.4$
+-   $s_d = \sqrt{\frac{1}{n-1} \sum (d_i - \bar{d})^2} = \sqrt{\frac{1.6}{9}} \approx 0.42$
+
+Compute the t-statistic:
+
+$$
+t = \frac{2.4}{0.42 / \sqrt{10}} = \frac{2.4}{0.133} \approx 18.05
+$$
+
+With **df = 9**, and **α = 0.05**, the critical value is around **2.262** (two-tailed).\
+Since **18.05 \> 2.262**, we **reject H₀**.
+
+**Conclusion:**
+
+The pain medication caused a statistically significant reduction in pain levels.\
+This paired t-test is ideal here because each patient serves as their own control.
+
+### 14.4.2 Example: Gallbladder
+
+John M. Morton et al. (2022) examined gallbladder function before and after fundoplication--a surgery used to stop stomach contents from flowing back into the esophagus (reflux)- in patients with gastroesophageal reflux disease. The authors measured gallbladder functionality by calculating the gallbladder ejection fraction (GBEF) before and after fundoplication. The goal of fundopli-cation is to increase GBEF, which is measured as a percent. The data are shown below. 
+	
+Gallbladder Function in Patients with Presentations of Gastrosophageal Reflux Disease Before : After Treatment(\%):  22:63.5, 63.3:91.5, 96:59, 9.2:37.8, 3.1:10.1, 50:19.6, 33:41, 69:87.8, 64:86, 18.8:55, 0:88, 34:40.
+	
+**Question**: Are these data able to provide sufficient evidence to allow us to conclude that fundoplication increases GBEF functioning?
+
+### 14.4.3 Example: Blood Pressure Before and After Treatment
+
+A study measures **systolic blood pressure** of 12 patients **before and after** a 6-week exercise program.
+
+| Patient | Before | After |
+|---------|--------|-------|
+| 1       | 150    | 140   |
+| 2       | 160    | 147   |
+| 3       | 145    | 138   |
+| 4       | 155    | 150   |
+| 5       | 148    | 139   |
+| 6       | 152    | 144   |
+| 7       | 149    | 137   |
+| 8       | 151    | 143   |
+| 9       | 157    | 150   |
+| 10      | 159    | 145   |
+| 11      | 153    | 140   |
+| 12      | 150    | 139   |
+
+We want to test at $\alpha = 0.05$ whether the **exercise program reduced average systolic BP**.
+
+```{r paired-t-test, echo=TRUE}
+# Before and after BP
+before <- c(150, 160, 145, 155, 148, 152, 149, 151, 157, 159, 153, 150)
+after <- c(140, 147, 138, 150, 139, 144, 137, 143, 150, 145, 140, 139)
+
+# Differences
+diffs <- before - after
+
+# Mean and SD of differences
+mean_d <- mean(diffs)
+sd_d <- sd(diffs)
+n <- length(diffs)
+
+# Test statistic
+t_stat <- mean_d / (sd_d / sqrt(n))
+
+# Degrees of freedom
+df <- n - 1
+
+# One-tailed p-value (testing if BEFORE > AFTER)
+p_value <- pt(-abs(t_stat), df)
+
+t_stat
+df
+p_value
+```
+
+------------------------------------------------------------------------
+
+**Conclusion**
+
+If **p-value \< 0.05**, we reject the null and conclude that the **exercise program significantly reduced systolic blood pressure**.

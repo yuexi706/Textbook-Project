@@ -1,0 +1,151 @@
+# Population distribution and sample distribution
+
+## Definition 
+### Detailed Explanation
+A **population** is the entire set of individuals or items of interest, while a **sample** is a subset selected from the population. A **distribution** describes the values of a variable and how often they occur. The population distribution refers to the true distribution of the variable in the population; the sample distribution describes the values observed in a particular sample.
+
+### Example
+**Task:** Define a population of all students' heights in a school, and take a sample to illustrate the concept.
+
+**Solution:**
+```{{r}}
+set.seed(1)
+population <- rnorm(10000, mean=170, sd=6)  # cm
+sample_ <- sample(population, 30)
+mean(population); sd(population)
+mean(sample_); sd(sample_)
+```
+The sample statistics approximate the population statistics but are not identical.
+
+
+
+2.13-14 Population and Sample distributions
+
+- **Population Data**: The values of a  variable for the entire population
+- **Sample data**: The values of a variable for a sample of the population. 
+
+## Relationship between a population distribution and sample distribution 
+### Detailed Explanation
+The **population distribution** is fixed (though often unknown). A **sampling distribution** is the probability distribution of a statistic (like the mean) computed from samples of a given size. Repeated sampling from the same population will produce different samples, and thus different statistics. The sampling distribution reflects this variability.
+
+### Example
+**Task:** Simulate multiple samples from the same population and plot the sampling distribution of the mean.
+
+**Solution:**
+```{{r}}
+set.seed(2)
+population <- rnorm(10000, mean=50, sd=10)
+sample_means <- replicate(1000, mean(sample(population, 30)))
+hist(sample_means, breaks=30, main="Sampling Distribution of the Mean")
+mean(sample_means); sd(sample_means)
+```
+The distribution of sample means is narrower than the population distribution.
+
+
+
+- The distribution of population data is called the **population distribution**, or the distribution of the variable.
+- The distribution of sample data is called a **sample distribution**.
+
+Consider the population is defined as all US households. Then the size of households is distributed as follows according to US census:
+
+```{r}
+p = c(0.27, 0.34, 0.15, 0.14, 0.06, 0.03, 0.01)
+
+barplot(p, col="turquoise", space=0, 
+        names.arg = c("1", "2", "3", "4", "5","6","7+"), 
+        ylim=c(0, 0.4), 
+        main="Population Distribution (All US Households)",
+        xlab = "Household Size")
+```
+
+Now, suppose we randomly draw 6 samples of size 100 U.S. households. The distributions of the 6 samples are as follows.
+```{r}
+#draw 6 samples of size 100
+draw.US.households(size=100, main="Sample 1 Distribution (100 US Households)")
+draw.US.households(size=100, main="Sample 2 Distribution (100 US Households)")
+draw.US.households(size=100, main="Sample 3 Distribution (100 US Households)")
+draw.US.households(size=100, main="Sample 4 Distribution (100 US Households)")
+draw.US.households(size=100, main="Sample 5 Distribution (100 US Households)")
+draw.US.households(size=100, main="Sample 6 Distribution (100 US Households)")
+```
+When draw a large number of sample size, the sample distribution is approximately the population distribution. The larger the sample size, the better the approximation tends to be.
+
+```{r}
+draw.US.households(size=1000, main="Sample 7 Distribution (1000 US Households)")
+draw.US.households(size=1000, main="Sample 8 Distribution (1000 US Households)")
+
+draw.US.households(size=100000, main="Sample 9 Distribution (100,000 US Households)")
+draw.US.households(size=100000, main="Sample 10 Distribution (100,000 US Households)")
+
+```
+
+## Population Mean and sample mean
+### Detailed Explanation
+The **population mean** (μ) is the expected value of the random variable in the population. The **sample mean** (\bar x) is the arithmetic average of observed data in the sample. The sample mean is an unbiased estimator of the population mean, meaning its expected value equals μ.
+
+### Example
+**Task:** Compute the population mean and the sample mean from simulated data.
+
+**Solution:**
+```{{r}}
+set.seed(3)
+population <- rnorm(5000, mean=100, sd=15)
+sample_ <- sample(population, 50)
+mean(population)  # population mean
+mean(sample_)     # sample mean
+```
+The sample mean is close to the population mean but may differ due to sampling variability.
+
+
+
+### Population Mean (mean of a random variable)
+#### Detailed Explanation
+The **population mean** is defined as μ = E[X], where X is a random variable. For discrete variables, μ = Σ x·P(X=x); for continuous variables, μ = ∫ x·f(x) dx. It represents the long-run average value.
+
+### Example
+**Task:** Calculate the population mean for a discrete variable with values 1, 2, 3 having probabilities 0.2, 0.5, 0.3.
+
+**Solution:**
+```{{r}}
+x <- c(1,2,3)
+p <- c(0.2, 0.5, 0.3)
+sum(x * p)
+```
+The population mean is 2.1.
+
+
+
+For a variable $x$, the mean of all possible observations for the entire population is called the population mean, denoted as $\mu_x$ or simply $\mu$ if no confusion.
+
+If a population is finite, then the population mean is
+$$
+\mu = \frac{\sum x_i}{N}
+$$
+where $N$ is the population size.
+
+**Note:** For a population, there is ONLY 1 population mean. However, when we draw multiple samples from the population, there are multiple **sample means**. Recall, a sample mean is $$\bar{x} = \frac{\sum x_i}{n}$$
+
+
+## Popuplation Standard Deviation and Sample Mean
+### Detailed Explanation
+The **population standard deviation** (σ) measures the spread in the entire population; the **sample mean** is the average from a sample. The standard deviation of the sampling distribution of the mean is called the **standard error (SE)**, and equals σ/√n if σ is known.
+
+### Example
+**Task:** Compare the population standard deviation with the standard error of the mean for a sample size of 25.
+
+**Solution:**
+```{{r}}
+set.seed(4)
+population <- rnorm(10000, mean=60, sd=8)
+n <- 25
+pop_sd <- sd(population)
+SE <- pop_sd / sqrt(n)
+pop_sd; SE
+```
+The SE is smaller, reflecting reduced variability in the sample mean.
+
+
+
+One golf course has 18 holes and the length of each hole (yd) is listed below.
+
+![Figure 16. Golf Holes](https://i.ibb.co/6Yj8g3r/141-Table-03-17.png)
